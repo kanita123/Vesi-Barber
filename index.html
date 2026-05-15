@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="google-site-verification"
+      content="RHll0L7EYOu8MT6GK-kyLg3QW1_UC2W3zbScx57GbWw"
+    />
+    <title>Barber Vesi</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        background: #0f0f0f;
+        color: white;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 30px 50px;
+        background: linear-gradient(135deg, #111, #1f1f1f);
+      }
+
+      .left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .logo img {
+        width: 120px;
+      }
+
+      .header-text h1 {
+        font-size: 42px;
+        color: #f5b942;
+      }
+
+      .header-text p {
+        color: #aaa;
+      }
+
+      .controls {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      button {
+        background: #f5b942;
+        padding: 10px 15px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .lang-btn {
+        background: #333;
+        color: white;
+      }
+
+      .gallery {
+        display: none;
+        justify-content: center;
+        align-items: center;
+        gap: 60px;
+        padding: 50px;
+        flex-wrap: wrap;
+      }
+
+      .gallery.show {
+        display: flex;
+      }
+
+      .left-grid,
+      .right-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 160px);
+        gap: 15px;
+      }
+
+      .left-grid img,
+      .right-grid img {
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 15px;
+        transition: 0.3s;
+      }
+
+      .left-grid img:hover,
+      .right-grid img:hover {
+        transform: scale(1.08);
+      }
+
+      .video-box video {
+        width: 420px;
+        height: 420px;
+        border-radius: 20px;
+        object-fit: cover;
+      }
+
+      .booking {
+        text-align: center;
+        padding: 30px;
+      }
+
+      .booking input,
+      .booking button {
+        display: block;
+        margin: 10px auto;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+      }
+
+      .booking input {
+        width: 260px;
+      }
+
+      #message {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      .whatsapp-box {
+        text-align: center;
+        margin-top: 20px;
+      }
+
+      .whatsapp-box a {
+        text-decoration: none;
+        color: white;
+        background: #25d366;
+        padding: 12px 20px;
+        border-radius: 10px;
+        display: inline-block;
+        font-weight: bold;
+      }
+
+      footer {
+        text-align: center;
+        padding: 20px;
+        color: #777;
+      }
+
+      @media (max-width: 900px) {
+        header {
+          flex-direction: column;
+          gap: 20px;
+          text-align: center;
+        }
+
+        .video-box video {
+          width: 300px;
+          height: 300px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div class="left">
+        <div class="logo">
+          <img src="logo.png" />
+        </div>
+
+        <div class="header-text">
+          <h1>Barber Vesi</h1>
+          <p id="slogan">Style • Precision • Confidence</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button onclick="toggleGallery()" id="galleryBtn">Shiko Fotot</button>
+
+        <button class="lang-btn" onclick="setLang('sq')">SQ</button>
+        <button class="lang-btn" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" onclick="setLang('mk')">MK</button>
+      </div>
+    </header>
+
+    <section class="gallery" id="gallery">
+      <div class="left-grid">
+        <img src="images/image1.png" />
+        <img src="images/image2.png" />
+        <img src="images/image3.png" />
+        <img src="images/image4.png" />
+      </div>
+
+      <div class="video-box">
+        <video autoplay muted loop controls>
+          <source src="videos/barber.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="right-grid">
+        <img src="images/image5.png" />
+        <img src="images/image6.png" />
+        <img src="images/image7.png" />
+        <img src="images/image8.png" />
+      </div>
+    </section>
+
+    <section class="booking">
+      <h2 id="bookingTitle">Rezervo Terminin</h2>
+
+      <input type="text" id="name" placeholder="Emri" />
+
+      <input type="date" id="date" />
+
+      <input type="time" id="time" step="1800" disabled />
+
+      <button id="bookBtn">Rezervo Tani</button>
+
+      <p id="message"></p>
+
+      <div class="whatsapp-box">
+        <a href="https://wa.me/38972554726" target="_blank">
+          WhatsApp: 072 554 726
+        </a>
+      </div>
+    </section>
+
+    <footer>© 2026 Barber Vesi</footer>
+
+    <script>
+      function toggleGallery() {
+        document.getElementById("gallery").classList.toggle("show");
+      }
+
+      const translations = {
+        sq: {
+          slogan: "Stil • Precizitet • Vetëbesim",
+          galleryBtn: "Shiko Fotot",
+          bookingTitle: "Rezervo Terminin",
+          name: "Emri",
+          bookBtn: "Rezervo Tani",
+          success: "Termini u rezervua ✔",
+          sunday: "Të dielën nuk punojmë!",
+          weekday: "Orari: 10:00 - 19:30",
+          saturday: "Të shtunën: 09:00 - 16:30",
+          fill: "Plotëso të gjitha fushat!",
+          invalid: "Zgjedh orar valid!",
+        },
+
+        en: {
+          slogan: "Style • Precision • Confidence",
+          galleryBtn: "View Gallery",
+          bookingTitle: "Book Appointment",
+          name: "Name",
+          bookBtn: "Book Now",
+          success: "Appointment booked ✔",
+          sunday: "We are closed on Sunday!",
+          weekday: "Hours: 10:00 - 19:30",
+          saturday: "Saturday: 09:00 - 16:30",
+          fill: "Fill all fields!",
+          invalid: "Choose valid time!",
+        },
+
+        mk: {
+          slogan: "Стил • Прецизност • Самодоверба",
+          galleryBtn: "Погледни Слики",
+          bookingTitle: "Резервирај Термин",
+          name: "Име",
+          bookBtn: "Резервирај Сега",
+          success: "Терминот е резервиран ✔",
+          sunday: "Не работиме во недела!",
+          weekday: "Работно време: 10:00 - 19:30",
+          saturday: "Сабота: 09:00 - 16:30",
+          fill: "Пополни ги сите полиња!",
+          invalid: "Избери валидно време!",
+        },
+      };
+
+      let currentLang = localStorage.getItem("lang") || "sq";
+
+      function setLang(lang) {
+        currentLang = lang;
+
+        document.getElementById("slogan").innerText = translations[lang].slogan;
+
+        document.getElementById("galleryBtn").innerText =
+          translations[lang].galleryBtn;
+
+        document.getElementById("bookingTitle").innerText =
+          translations[lang].bookingTitle;
+
+        document.getElementById("name").placeholder = translations[lang].name;
+
+        document.getElementById("bookBtn").innerText =
+          translations[lang].bookBtn;
+
+        localStorage.setItem("lang", lang);
+      }
+
+      setLang(currentLang);
+
+      const dateInput = document.getElementById("date");
+      const timeInput = document.getElementById("time");
+
+      dateInput.addEventListener("change", () => {
+        const selectedDate = new Date(dateInput.value);
+        const day = selectedDate.getDay();
+
+        if (day === 0) {
+          alert(translations[currentLang].sunday);
+
+          dateInput.value = "";
+          timeInput.value = "";
+          timeInput.disabled = true;
+
+          return;
+        }
+
+        timeInput.disabled = false;
+
+        // E HENE - E PREMTE
+        if (day >= 1 && day <= 5) {
+          timeInput.min = "10:00";
+          timeInput.max = "19:30";
+          timeInput.value = "10:00";
+        }
+
+        // E SHTUNE
+        if (day === 6) {
+          timeInput.min = "09:00";
+          timeInput.max = "16:30";
+          timeInput.value = "09:00";
+        }
+      });
+
+      document.getElementById("bookBtn").onclick = () => {
+        const name = document.getElementById("name").value;
+        const date = document.getElementById("date").value;
+        const time = document.getElementById("time").value;
+        const msg = document.getElementById("message");
+
+        if (!name || !date || !time) {
+          msg.innerText = translations[currentLang].fill;
+          msg.style.color = "red";
+          return;
+        }
+
+        const selectedDate = new Date(date);
+        const day = selectedDate.getDay();
+
+        if (day === 0) {
+          msg.innerText = translations[currentLang].sunday;
+          msg.style.color = "red";
+          return;
+        }
+
+        // kontrolli i ores
+        if (day >= 1 && day <= 5) {
+          if (time < "10:00" || time > "19:30") {
+            msg.innerText = translations[currentLang].weekday;
+            msg.style.color = "red";
+            return;
+          }
+        }
+
+        if (day === 6) {
+          if (time < "09:00" || time > "16:30") {
+            msg.innerText = translations[currentLang].saturday;
+            msg.style.color = "red";
+            return;
+          }
+        }
+
+        msg.innerText = translations[currentLang].success;
+        msg.style.color = "lightgreen";
+
+        const phone = "38972554726";
+
+        const text =
+          "Pershendetje Barber Vesi!%0A%0A" +
+          "Emri: " +
+          name +
+          "%0A" +
+          "Data: " +
+          date +
+          "%0A" +
+          "Ora: " +
+          time;
+
+        window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+      };
+    </script>
+  </body>
+</html>
